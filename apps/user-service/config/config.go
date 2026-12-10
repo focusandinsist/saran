@@ -21,7 +21,7 @@ type Config struct {
 func New() *Config {
 	return &Config{
 		Dsn:  runtimeconfig.DatabaseDSN(),
-		Addr: ":8080",
+		Addr: ":38000",
 		Auth: runtimeconfig.Auth(),
 		HTTP: runtimeconfig.DefaultHTTP(),
 	}

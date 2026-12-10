@@ -29,9 +29,9 @@ type Config struct {
 func New() *Config {
 	return &Config{
 		Dsn:                runtimeconfig.DatabaseDSN(),
-		Addr:               ":8082",
+		Addr:               ":38002",
 		Auth:               runtimeconfig.Auth(),
-		KafkaBrokers:       []string{"127.0.0.1:9092"},
+		KafkaBrokers:       []string{"127.0.0.1:40000"},
 		KafkaTopic:         "content-events",
 		OutboxPollInterval: time.Second,
 		OutboxLease:        2 * time.Minute,

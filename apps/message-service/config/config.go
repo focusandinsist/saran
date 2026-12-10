@@ -27,7 +27,7 @@ type Config struct {
 func New() *Config {
 	return &Config{
 		Dsn:           runtimeconfig.DatabaseDSN(),
-		Addr:          ":8081",
+		Addr:          ":38001",
 		Auth:          runtimeconfig.Auth(),
 		ReadLimit:     32 * 1024,
 		WriteWait:     10 * time.Second,

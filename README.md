@@ -45,7 +45,7 @@ skills                    本项目强制协作规则（含 face/facer 用语约
 go.mod、go.sum            Go module 和依赖锁定
 ```
 
-服务默认端口为 user `:8080`、message `:8081`、content `:8082`、social `:8083`。四个服务仍位于同一个 Go module 中，可独立启动但共享 PostgreSQL、统一 JWT 配置和代码仓库；这属于当前的单体基础架构，不代表已经完成生产级微服务治理。
+服务默认 HTTP 端口为 user `:38000`、message `:38001`、content `:38002`、social `:38003`，`38004` 预留给后续服务。预留的 gRPC 端口按服务对应为 user `:39000`、message `:39001`、content `:39002`、social `:39003`，`39004` 预留给后续服务，当前均未启用监听。Content Service 的 Kafka broker 默认地址为 `127.0.0.1:40000`，Kafka 端口与 HTTP、gRPC 端口相互独立。多个服务可以共享同一个 Kafka broker 端口，不需要每个服务单独占用一个 Kafka 端口，服务通过 topic 和 consumer group 区分消息。四个服务仍位于同一个 Go module 中，可独立启动但共享 PostgreSQL、统一 JWT 配置和代码仓库；这属于当前的单体基础架构，不代表已经完成生产级微服务治理。
 
 每个 `apps/<service>/app.App` 都是对应服务的 composition root。四个进程拥有独立端口和生命周期；鉴权实现集中在 `internal/auth`，运行时通过 `SARAN_JWT_SECRET` 和 `SARAN_DATABASE_DSN` 读取共享配置。应用启动会拒绝开发 JWT 密钥，详细边界见 [鉴权与配置进度记录](docs/progress-2026-09-30-auth-config.md)。
 
@@ -55,9 +55,9 @@ go.mod、go.sum            Go module 和依赖锁定
 
 Content 业务与 Kafka 学习需求记录在 `docs/content-kafka-learning-requirements.md`。Kafka 第一阶段只服务 Content、Follow、Notification 等异步事件，不改动 user 和 message 核心链路。
 
-当前已新增独立 `content-service`，默认监听 `:8082`。阶段 A 提供动态草稿/发布、详情、作者公开列表、删除、点赞/取消点赞和评论/评论列表；点赞关系、计数及 `content.liked.v1`/`content.unliked.v1` 事件现写入同一 PostgreSQL 事务中的 outbox，后台按内容顺序重试投递 Kafka。Kafka 暂时不可用不会丢失已提交事件；消费方需按 `event_id` 去重。
+当前已新增独立 `content-service`，默认监听 `:38002`。阶段 A 提供动态草稿/发布、详情、作者公开列表、删除、点赞/取消点赞和评论/评论列表；点赞关系、计数及 `content.liked.v1`/`content.unliked.v1` 事件现写入同一 PostgreSQL 事务中的 outbox，后台按内容顺序重试投递 Kafka。Kafka 暂时不可用不会丢失已提交事件；消费方需按 `event_id` 去重。
 
-当前已新增独立 `social-service`，默认监听 `:8083`，提供关注、取消关注、关注列表、粉丝列表和关注关系判断。Social 目前只使用 HTTP 短连接和 PostgreSQL，不引入 WebSocket、Redis、Kafka 或 gRPC；关注关系已从 content service 移至 social service。
+当前已新增独立 `social-service`，默认监听 `:38003`，提供关注、取消关注、关注列表、粉丝列表和关注关系判断。Social 目前只使用 HTTP 短连接和 PostgreSQL，不引入 WebSocket、Redis、Kafka 或 gRPC；关注关系已从 content service 移至 social service。
 
 Content 的 `/content/create` 用于创建草稿或直接发布（由 `publish` 字段决定）；`/content/publish` 用于后续将当前用户自己的草稿发布，适合“先保存、后发布”的流程。
 
