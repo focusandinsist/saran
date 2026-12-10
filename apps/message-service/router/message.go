@@ -4,9 +4,9 @@ import (
 	"net/http"
 	"time"
 
-	proto_message "myim/api/protobuf/message"
-	"myim/internal/auth"
-	"myim/internal/httpx"
+	proto_message "saran/api/protobuf/message"
+	"saran/internal/auth"
+	"saran/internal/httpx"
 
 	"github.com/gin-gonic/gin"
 	"github.com/gorilla/websocket"

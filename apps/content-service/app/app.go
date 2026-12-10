@@ -11,11 +11,11 @@ import (
 	"syscall"
 	"time"
 
-	"myim/apps/content-service/config"
-	"myim/apps/content-service/dao"
-	"myim/apps/content-service/router"
-	"myim/apps/content-service/service"
-	"myim/internal/runtimeconfig"
+	"saran/apps/content-service/config"
+	"saran/apps/content-service/dao"
+	"saran/apps/content-service/router"
+	"saran/apps/content-service/service"
+	"saran/internal/runtimeconfig"
 )
 
 type App struct {

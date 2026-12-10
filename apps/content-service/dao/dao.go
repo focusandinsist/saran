@@ -7,9 +7,9 @@ import (
 	"fmt"
 	"time"
 
-	"myim/apps/content-service/config"
-	contentdb "myim/db/content"
-	"myim/internal/migration"
+	"saran/apps/content-service/config"
+	contentdb "saran/db/content"
+	"saran/internal/migration"
 
 	_ "github.com/jackc/pgx/v5/stdlib"
 )

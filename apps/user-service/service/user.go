@@ -10,10 +10,10 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	proto_user "myim/api/protobuf/user"
-	"myim/apps/user-service/dao"
-	"myim/apps/user-service/model"
-	"myim/internal/auth"
+	proto_user "saran/api/protobuf/user"
+	"saran/apps/user-service/dao"
+	"saran/apps/user-service/model"
+	"saran/internal/auth"
 
 	"github.com/google/uuid"
 	"golang.org/x/crypto/bcrypt"

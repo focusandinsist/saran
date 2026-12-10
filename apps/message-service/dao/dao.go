@@ -7,9 +7,9 @@ import (
 	"fmt"
 	"time"
 
-	"myim/apps/message-service/config"
-	messagedb "myim/db/message"
-	"myim/internal/migration"
+	"saran/apps/message-service/config"
+	messagedb "saran/db/message"
+	"saran/internal/migration"
 
 	_ "github.com/jackc/pgx/v5/stdlib"
 )

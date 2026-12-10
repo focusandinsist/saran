@@ -10,12 +10,12 @@ import (
 	"unicode/utf8"
 
 	"github.com/google/uuid"
-	proto "myim/api/protobuf/content"
-	"myim/apps/content-service/config"
-	contentdao "myim/apps/content-service/dao"
-	"myim/apps/content-service/event"
-	"myim/apps/content-service/model"
-	"myim/internal/auth"
+	proto "saran/api/protobuf/content"
+	"saran/apps/content-service/config"
+	contentdao "saran/apps/content-service/dao"
+	"saran/apps/content-service/event"
+	"saran/apps/content-service/model"
+	"saran/internal/auth"
 )
 
 var (

@@ -1,9 +1,9 @@
 package router
 
 import (
-	proto "myim/api/protobuf/content"
-	"myim/internal/auth"
-	"myim/internal/httpx"
+	proto "saran/api/protobuf/content"
+	"saran/internal/auth"
+	"saran/internal/httpx"
 
 	"github.com/gin-gonic/gin"
 )

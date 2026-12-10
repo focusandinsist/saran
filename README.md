@@ -1,4 +1,4 @@
-# myim
+# saran
 
 
 最初的基准路径：
@@ -12,7 +12,7 @@ arch:
 
 ### 项目目标
 
-`myim` 是一个正在增量开发的 Go 单体社交 IM 后端，产品方向参考 Soul 一类社交应用。开发顺序是：
+`saran` 是一个正在增量开发的 Go 单体社交 IM 后端，产品方向参考 Soul 一类社交应用。开发顺序是：
 
 1. 用户注册、登录、PostgreSQL 持久化和短连接认证。
 2. WebSocket 长连接、发送消息和接收消息。
@@ -22,7 +22,7 @@ arch:
 
 ### 参考项目
 
-同级工作区中的 `..\gorm_test\go-ws-srv` 是功能和工程模式参考。可以学习它的 service、DAO、HTTP 和后续 IM 实现，但 `myim` 当前保持简单单体架构，不直接搬入参考项目的全部基础设施。
+同级工作区中的 `..\gorm_test\go-ws-srv` 是功能和工程模式参考。可以学习它的 service、DAO、HTTP 和后续 IM 实现，但 `saran` 当前保持简单单体架构，不直接搬入参考项目的全部基础设施。
 
 ### 当前架构
 
@@ -47,7 +47,7 @@ go.mod、go.sum            Go module 和依赖锁定
 
 服务默认端口为 user `:8080`、message `:8081`、content `:8082`、social `:8083`。四个服务仍位于同一个 Go module 中，可独立启动但共享 PostgreSQL、统一 JWT 配置和代码仓库；这属于当前的单体基础架构，不代表已经完成生产级微服务治理。
 
-每个 `apps/<service>/app.App` 都是对应服务的 composition root。四个进程拥有独立端口和生命周期；鉴权实现集中在 `internal/auth`，运行时通过 `MYIM_JWT_SECRET` 和 `MYIM_DATABASE_DSN` 读取共享配置。应用启动会拒绝开发 JWT 密钥，详细边界见 [鉴权与配置进度记录](docs/progress-2026-09-30-auth-config.md)。
+每个 `apps/<service>/app.App` 都是对应服务的 composition root。四个进程拥有独立端口和生命周期；鉴权实现集中在 `internal/auth`，运行时通过 `SARAN_JWT_SECRET` 和 `SARAN_DATABASE_DSN` 读取共享配置。应用启动会拒绝开发 JWT 密钥，详细边界见 [鉴权与配置进度记录](docs/progress-2026-09-30-auth-config.md)。
 
 `App.Run` 启动服务并阻塞等待退出，`App.Stop` 负责只执行一次 HTTP 优雅关闭和 DAO 关闭。Content 进程还运行 outbox 投递 worker，停机时等待它退出再关闭 Publisher 和 DAO。VS Code 可以直接选择 `.vscode/launch.json` 中的 `Run user service` 配置启动调试；运行前需要保证固定配置所指向的 PostgreSQL 可连接。
 

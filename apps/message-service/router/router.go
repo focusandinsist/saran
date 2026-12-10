@@ -4,9 +4,9 @@ import (
 	"context"
 	"net/http"
 
-	"myim/apps/message-service/config"
-	"myim/apps/message-service/service"
-	"myim/internal/observability"
+	"saran/apps/message-service/config"
+	"saran/apps/message-service/service"
+	"saran/internal/observability"
 
 	"github.com/gin-gonic/gin"
 )

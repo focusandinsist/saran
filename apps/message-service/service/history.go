@@ -5,9 +5,9 @@ import (
 	"errors"
 	"net/http"
 
-	proto_message "myim/api/protobuf/message"
-	"myim/apps/message-service/dao"
-	"myim/internal/auth"
+	proto_message "saran/api/protobuf/message"
+	"saran/apps/message-service/dao"
+	"saran/internal/auth"
 
 	"github.com/google/uuid"
 )

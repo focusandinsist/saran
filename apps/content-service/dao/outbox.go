@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"time"
 
-	"myim/apps/content-service/model"
-	contentdb "myim/db/content"
+	"saran/apps/content-service/model"
+	contentdb "saran/db/content"
 
 	"github.com/google/uuid"
 )

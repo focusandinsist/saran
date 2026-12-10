@@ -10,11 +10,11 @@ import (
 	"sync"
 	"syscall"
 
-	"myim/apps/social-service/config"
-	"myim/apps/social-service/dao"
-	"myim/apps/social-service/router"
-	"myim/apps/social-service/service"
-	"myim/internal/runtimeconfig"
+	"saran/apps/social-service/config"
+	"saran/apps/social-service/dao"
+	"saran/apps/social-service/router"
+	"saran/apps/social-service/service"
+	"saran/internal/runtimeconfig"
 )
 
 type App struct {

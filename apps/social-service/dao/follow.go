@@ -4,8 +4,8 @@ import (
 	"context"
 	"fmt"
 
-	"myim/apps/social-service/model"
-	socialdb "myim/db/social"
+	"saran/apps/social-service/model"
+	socialdb "saran/db/social"
 )
 
 func (d *Dao) UserExists(ctx context.Context, userID string) (bool, error) {

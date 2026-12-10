@@ -5,9 +5,9 @@ import (
 	"net/http"
 	"strings"
 
-	proto_message "myim/api/protobuf/message"
-	"myim/internal/auth"
-	"myim/internal/httpx"
+	proto_message "saran/api/protobuf/message"
+	"saran/internal/auth"
+	"saran/internal/httpx"
 
 	"github.com/gin-gonic/gin"
 	"google.golang.org/protobuf/encoding/protojson"

@@ -9,10 +9,10 @@ import (
 	"time"
 	"unicode/utf8"
 
-	proto_message "myim/api/protobuf/message"
-	"myim/apps/message-service/config"
-	"myim/apps/message-service/dao"
-	"myim/apps/message-service/model"
+	proto_message "saran/api/protobuf/message"
+	"saran/apps/message-service/config"
+	"saran/apps/message-service/dao"
+	"saran/apps/message-service/model"
 
 	"github.com/google/uuid"
 	"github.com/gorilla/websocket"

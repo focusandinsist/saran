@@ -3,7 +3,7 @@ package main
 import (
 	"log"
 
-	"myim/apps/user-service/app"
+	"saran/apps/user-service/app"
 )
 
 func main() {

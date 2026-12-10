@@ -51,7 +51,7 @@ func apply(ctx context.Context, db *sql.DB, steps int) error {
 	// Serialize startup and rollback before creating or reading the version table.
 	// A transaction lock is released on commit, rollback, or connection loss.
 	if _, err := tx.ExecContext(ctx, `SELECT pg_advisory_xact_lock(
-		hashtextextended(current_database() || ':' || current_schema() || ':myim:migrations', 0))`); err != nil {
+		hashtextextended(current_database() || ':' || current_schema() || ':saran:migrations', 0))`); err != nil {
 		return fmt.Errorf("lock migrations: %w", err)
 	}
 	if _, err := tx.ExecContext(ctx, `CREATE TABLE IF NOT EXISTS schema_migrations (

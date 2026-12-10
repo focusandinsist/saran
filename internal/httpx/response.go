@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"strings"
 
-	"myim/internal/observability"
+	"saran/internal/observability"
 
 	"github.com/gin-gonic/gin"
 	"google.golang.org/protobuf/encoding/protojson"

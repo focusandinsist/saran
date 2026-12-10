@@ -4,8 +4,8 @@ import (
 	"context"
 	"errors"
 
-	"myim/apps/user-service/config"
-	"myim/apps/user-service/dao"
+	"saran/apps/user-service/config"
+	"saran/apps/user-service/dao"
 )
 
 func (s *Service) Health(ctx context.Context) error {

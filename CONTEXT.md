@@ -1,4 +1,4 @@
-# MyIM 领域术语
+# Saran 领域术语
 
 - 会话（Conversation）：一组参与者持续交流的聊天空间；单聊和群聊都属于会话。
 - 单聊会话（Direct Conversation）：恰好由两个用户参与的会话，同一对用户只有一个。

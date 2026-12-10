@@ -164,12 +164,12 @@ func (h *HTTP) Metrics(c *gin.Context) {
 		return metricKey(metrics[i].method, metrics[i].route, metrics[i].status) < metricKey(metrics[j].method, metrics[j].route, metrics[j].status)
 	})
 	var body strings.Builder
-	body.WriteString("# TYPE myim_http_requests_total counter\n")
-	body.WriteString("# TYPE myim_http_request_duration_seconds_sum counter\n")
+	body.WriteString("# TYPE saran_http_requests_total counter\n")
+	body.WriteString("# TYPE saran_http_request_duration_seconds_sum counter\n")
 	for _, metric := range metrics {
 		labels := fmt.Sprintf(`method="%s",route="%s",status="%d"`, escapeLabel(metric.method), escapeLabel(metric.route), metric.status)
-		fmt.Fprintf(&body, "myim_http_requests_total{%s} %d\n", labels, metric.count)
-		fmt.Fprintf(&body, "myim_http_request_duration_seconds_sum{%s} %.9f\n", labels, metric.durationSum.Seconds())
+		fmt.Fprintf(&body, "saran_http_requests_total{%s} %d\n", labels, metric.count)
+		fmt.Fprintf(&body, "saran_http_request_duration_seconds_sum{%s} %.9f\n", labels, metric.durationSum.Seconds())
 	}
 	c.Data(http.StatusOK, "text/plain; version=0.0.4; charset=utf-8", []byte(body.String()))
 }

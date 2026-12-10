@@ -9,7 +9,7 @@ import (
 	"os"
 	"time"
 
-	"myim/internal/migration"
+	"saran/internal/migration"
 
 	_ "github.com/jackc/pgx/v5/stdlib"
 )
@@ -22,7 +22,7 @@ func main() {
 }
 
 func run() error {
-	dsn := flag.String("dsn", os.Getenv("MYIM_DATABASE_DSN"), "PostgreSQL connection string (defaults to MYIM_DATABASE_DSN)")
+	dsn := flag.String("dsn", os.Getenv("SARAN_DATABASE_DSN"), "PostgreSQL connection string (defaults to SARAN_DATABASE_DSN)")
 	command := flag.String("command", "up", "migration command: up or down")
 	steps := flag.Int("steps", 1, "number of migrations to roll back")
 	timeout := flag.Duration("timeout", 30*time.Second, "connection, lock and migration timeout")
@@ -31,7 +31,7 @@ func run() error {
 		return errors.New("unexpected positional arguments; use -command up or -command down")
 	}
 	if *dsn == "" {
-		return errors.New("-dsn or MYIM_DATABASE_DSN is required")
+		return errors.New("-dsn or SARAN_DATABASE_DSN is required")
 	}
 	if *timeout <= 0 {
 		return errors.New("-timeout must be positive")

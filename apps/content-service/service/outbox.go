@@ -6,7 +6,7 @@ import (
 	"log"
 	"time"
 
-	"myim/apps/content-service/event"
+	"saran/apps/content-service/event"
 )
 
 func (s *Service) DispatchOutboxOnce(ctx context.Context) error {

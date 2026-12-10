@@ -8,9 +8,9 @@ import (
 	"fmt"
 	"time"
 
-	"myim/apps/content-service/event"
-	"myim/apps/content-service/model"
-	contentdb "myim/db/content"
+	"saran/apps/content-service/event"
+	"saran/apps/content-service/model"
+	contentdb "saran/db/content"
 )
 
 var ErrNotFound = errors.New("content not found")

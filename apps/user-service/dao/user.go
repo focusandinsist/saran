@@ -6,8 +6,8 @@ import (
 	"errors"
 	"fmt"
 
-	"myim/apps/user-service/model"
-	userdb "myim/db/user"
+	"saran/apps/user-service/model"
+	userdb "saran/db/user"
 
 	"github.com/jackc/pgx/v5/pgconn"
 )

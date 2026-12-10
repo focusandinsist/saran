@@ -1,9 +1,9 @@
 package router
 
 import (
-	proto_social "myim/api/protobuf/social"
-	"myim/internal/auth"
-	"myim/internal/httpx"
+	proto_social "saran/api/protobuf/social"
+	"saran/internal/auth"
+	"saran/internal/httpx"
 
 	"github.com/gin-gonic/gin"
 )

@@ -6,8 +6,8 @@ import (
 	"strings"
 	"time"
 
-	"myim/internal/auth"
-	"myim/internal/runtimeconfig"
+	"saran/internal/auth"
+	"saran/internal/runtimeconfig"
 
 	"github.com/jackc/pgx/v5"
 )

@@ -11,7 +11,7 @@ import (
 	"time"
 )
 
-const DevelopmentSecret = "myim-development-secret"
+const DevelopmentSecret = "saran-development-secret"
 
 var (
 	ErrInvalidAccessToken = errors.New("invalid access token") // 访问令牌缺失、格式错误或签名无效

@@ -6,8 +6,8 @@ import (
 	"errors"
 	"fmt"
 
-	"myim/apps/message-service/model"
-	messagedb "myim/db/message"
+	"saran/apps/message-service/model"
+	messagedb "saran/db/message"
 )
 
 var ErrMessageNotFound = errors.New("message not found")

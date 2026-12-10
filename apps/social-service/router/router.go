@@ -4,8 +4,8 @@ import (
 	"context"
 	"net/http"
 
-	"myim/apps/social-service/service"
-	"myim/internal/observability"
+	"saran/apps/social-service/service"
+	"saran/internal/observability"
 
 	"github.com/gin-gonic/gin"
 )

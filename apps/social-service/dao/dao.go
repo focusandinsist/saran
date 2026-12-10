@@ -7,9 +7,9 @@ import (
 	"fmt"
 	"time"
 
-	"myim/apps/social-service/config"
-	socialdb "myim/db/social"
-	"myim/internal/migration"
+	"saran/apps/social-service/config"
+	socialdb "saran/db/social"
+	"saran/internal/migration"
 
 	_ "github.com/jackc/pgx/v5/stdlib"
 )

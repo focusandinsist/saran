@@ -2,7 +2,7 @@ package main
 
 import (
 	"log"
-	"myim/apps/content-service/app"
+	"saran/apps/content-service/app"
 )
 
 func main() {

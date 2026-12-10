@@ -6,9 +6,9 @@ import (
 	"fmt"
 	"net/http"
 
-	proto_social "myim/api/protobuf/social"
-	"myim/apps/social-service/model"
-	"myim/internal/auth"
+	proto_social "saran/api/protobuf/social"
+	"saran/apps/social-service/model"
+	"saran/internal/auth"
 
 	"github.com/google/uuid"
 )
